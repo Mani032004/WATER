@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="drop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00c8ff"/>
+      <stop offset="100%" stop-color="#0066cc"/>
+    </linearGradient>
+  </defs>
+  <!-- water drop shape -->
+  <path d="M32 4 C32 4 10 28 10 40 C10 52 20 60 32 60 C44 60 54 52 54 40 C54 28 32 4 32 4Z" fill="url(#drop)"/>
+  <!-- inner shine -->
+  <ellipse cx="25" cy="32" rx="5" ry="9" fill="white" opacity="0.25"/>
+  <!-- letter A -->
+  <text x="32" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="white" font-family="Space Grotesk, Arial, sans-serif">A</text>
+</svg>

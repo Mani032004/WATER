@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 30% 98%;
+    --foreground: 220 15% 12%;
+    --card: 210 30% 100%;
+    --card-foreground: 220 15% 12%;
+    --popover: 210 30% 100%;
+    --popover-foreground: 220 15% 12%;
+    --primary: 203 96% 42%;
+    --primary-foreground: 210 30% 98%;
+    --secondary: 208 60% 92%;
+    --secondary-foreground: 220 15% 12%;
+    --muted: 210 20% 92%;
+    --muted-foreground: 220 15% 45%;
+    --accent: 181 100% 37%;
+    --accent-foreground: 210 30% 98%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 210 30% 98%;
+    --border: 210 20% 86%;
+    --input: 210 20% 96%;
+    --ring: 203 96% 42%;
+    --radius: 0.75rem;
+    --safe: 150 80% 45%;
+    --safe-foreground: 150 80% 95%;
+    --warning: 40 95% 55%;
+    --warning-foreground: 40 95% 10%;
+    --danger: 0 75% 55%;
+    --danger-foreground: 0 75% 95%;
+    --glass-bg: 210 30% 98% / 0.7;
+    --glass-border: 210 20% 86% / 0.6;
+    --glow-primary: 203 96% 42% / 0.18;
+    --glow-accent: 181 100% 37% / 0.18;
+    --gradient-primary: linear-gradient(135deg, hsl(203 96% 42%), hsl(181 100% 37%));
+    --gradient-hero: linear-gradient(135deg, hsl(210 30% 98%), hsl(210 20% 96%), hsl(203 96% 42% / 0.08));
+    --gradient-card: linear-gradient(135deg, hsl(210 30% 100% / 0.92), hsl(210 30% 98% / 0.7));
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --sidebar-background: 210 30% 98%;
+    --sidebar-foreground: 220 15% 12%;
+    --sidebar-primary: 203 96% 42%;
+    --sidebar-primary-foreground: 210 30% 98%;
+    --sidebar-accent: 210 30% 100%;
+    --sidebar-accent-foreground: 220 15% 12%;
+    --sidebar-border: 210 20% 86%;
+    --sidebar-ring: 203 96% 42%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-body antialiased; font-family: var(--font-body); }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+}
+
+@layer components {
+  .glass-card { @apply rounded-xl border backdrop-blur-xl; background: hsl(var(--glass-bg)); border-color: hsl(var(--glass-border)); }
+  .glass-card-hover { @apply glass-card transition-all duration-300; }
+  .glass-card-hover:hover { border-color: hsl(var(--primary) / 0.4); box-shadow: 0 0 30px hsl(var(--glow-primary)); }
+  .gradient-text { @apply bg-clip-text text-transparent; background-image: var(--gradient-primary); }
+  .glow-button { @apply relative px-6 py-3 rounded-lg font-semibold transition-all duration-300; background-image: var(--gradient-primary); color: hsl(var(--primary-foreground)); }
+  .glow-button:hover { box-shadow: 0 0 30px hsl(var(--glow-primary)), 0 0 60px hsl(var(--glow-accent)); transform: translateY(-2px); }
+  .glow-button-outline { @apply relative px-6 py-3 rounded-lg font-semibold transition-all duration-300 border; border-color: hsl(var(--primary) / 0.5); color: hsl(var(--primary)); }
+  .glow-button-outline:hover { background: hsl(var(--primary) / 0.1); border-color: hsl(var(--primary)); box-shadow: 0 0 20px hsl(var(--glow-primary)); }
+  .status-safe { @apply text-sm font-semibold px-3 py-1 rounded-full; background: hsl(var(--safe) / 0.15); color: hsl(var(--safe)); border: 1px solid hsl(var(--safe) / 0.3); }
+  .status-danger { @apply text-sm font-semibold px-3 py-1 rounded-full; background: hsl(var(--danger) / 0.15); color: hsl(var(--danger)); border: 1px solid hsl(var(--danger) / 0.3); }
+  .status-warning { @apply text-sm font-semibold px-3 py-1 rounded-full; background: hsl(var(--warning) / 0.15); color: hsl(var(--warning)); border: 1px solid hsl(var(--warning) / 0.3); }
+  .input-glass { @apply w-full px-4 py-3 rounded-lg border bg-transparent backdrop-blur-sm transition-all duration-300 outline-none; border-color: hsl(var(--glass-border)); color: hsl(var(--foreground)); }
+  .input-glass::placeholder { color: hsl(var(--muted-foreground)); }
+  .input-glass:focus { border-color: hsl(var(--primary) / 0.6); box-shadow: 0 0 15px hsl(var(--glow-primary)); }
+  .nav-glass { @apply fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b; background: hsl(var(--background) / 0.8); border-color: hsl(var(--glass-border)); }
+  .page-container { @apply min-h-screen pt-20 pb-12 px-4 sm:px-6 lg:px-8; }
+  .section-heading { font-family: var(--font-display); @apply text-3xl sm:text-4xl font-bold; }
+}
+
+@layer utilities {
+  .animate-glow { animation: glow-pulse 3s ease-in-out infinite; }
+  @keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 20px hsl(var(--glow-primary)); } 50% { box-shadow: 0 0 40px hsl(var(--glow-primary)), 0 0 60px hsl(var(--glow-accent)); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  @keyframes gauge-fill { from { stroke-dashoffset: 283; } }
+}
